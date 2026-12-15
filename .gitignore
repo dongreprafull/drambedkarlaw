@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+/uploads/gallery/*
+!/uploads/gallery/.gitkeep
+/uploads/news/*
+!/uploads/news/.gitkeep
+/uploads/faculty/*
+!/uploads/faculty/.gitkeep
+/uploads/downloads/*
+!/uploads/downloads/.gitkeep
+/uploads/courses/*
+!/uploads/courses/.gitkeep
+/uploads/pages/*
+!/uploads/pages/.gitkeep
