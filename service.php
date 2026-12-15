@@ -12,17 +12,22 @@ include __DIR__ . '/includes/header.php';
 </div>
 <section class="section">
   <div class="container">
-    <div class="row g-5 align-items-center">
-      <div class="col-lg-6">
+    <div class="row g-5 align-items-start mb-4">
+      <div class="col-lg-5">
         <?php if ($s['image']): ?><img src="<?= base_url('uploads/pages/' . h($s['image'])) ?>" class="w-100" style="border:1px solid var(--line)" alt=""><?php endif; ?>
       </div>
-      <div class="col-lg-6">
+      <div class="col-lg-7">
         <h3><?= h($s['title']) ?></h3>
         <div class="divider-gold"></div>
         <p class="lead"><?= h($s['short_desc']) ?></p>
-        <div><?= $s['content'] ?></div>
       </div>
     </div>
+
+    <?php if ($s['content']): ?>
+    <div class="content-card">
+      <?= $s['content'] ?>
+    </div>
+    <?php endif; ?>
   </div>
 </section>
 <?php include __DIR__ . '/includes/footer.php'; ?>
