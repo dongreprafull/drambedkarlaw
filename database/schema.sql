@@ -21,7 +21,7 @@ CREATE TABLE `admins` (
 
 -- default admin -> username: admin  password: Admin@123
 INSERT INTO `admins` (`name`,`username`,`email`,`password`,`role`) VALUES
-('Super Admin','admin','admin@drambedkarcollegeoflaw.org','$2y$10$8KQKq0b8bQxV3kq8QwQxweQ8m0e3f1g8g8g8g8g8g8g8g8g8g8g8e','super_admin');
+('Super Admin','admin','admin@drambedkarcollegeoflaw.org','$2y$10$868fs4IQG9dK/Q61NiNcVuXbMFX3tVVgbAUCr/.Cx.GwXl2xjpysC','super_admin');
 
 -- ----------------------------------------------------------------------
 -- Site users / students (Users Manage) - register/login on frontend
