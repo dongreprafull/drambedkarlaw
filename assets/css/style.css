@@ -340,6 +340,9 @@ a:hover{color:var(--gold);}
 
 /* ---------- Generic content card ---------- */
 .content-card{background:#fff;border:1px solid var(--line);padding:1.6rem;}
+.content-card-accent{background:var(--panel);border:none;border-bottom:3px solid var(--gold);padding:1.6rem 1.8rem;}
+.content-card-accent p:last-child{margin-bottom:0;}
+.people-photo{display:block;border:1px solid var(--line);object-fit:cover;aspect-ratio:3/4;width:100%;}
 
 /* ---------- Tables (downloads, fee structure etc) ---------- */
 table.simple{width:100%;border-collapse:collapse;}

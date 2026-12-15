@@ -12,22 +12,24 @@ include __DIR__ . '/includes/header.php';
 </div>
 <section class="section">
   <div class="container">
-    <div class="row g-5 align-items-start mb-4">
-      <div class="col-lg-5">
-        <?php if ($s['image']): ?><img src="<?= base_url('uploads/pages/' . h($s['image'])) ?>" class="w-100" style="border:1px solid var(--line)" alt=""><?php endif; ?>
+    <div class="row g-4 g-lg-5 align-items-start mb-4">
+      <?php if ($s['image']): ?>
+      <div class="col-lg-4">
+        <img src="<?= base_url('uploads/pages/' . h($s['image'])) ?>" class="w-100 people-photo" alt="<?= h($s['title']) ?>">
       </div>
-      <div class="col-lg-7">
-        <h3><?= h($s['title']) ?></h3>
-        <div class="divider-gold"></div>
-        <p class="lead"><?= h($s['short_desc']) ?></p>
+      <?php endif; ?>
+      <div class="<?= $s['image'] ? 'col-lg-8' : 'col-12' ?>">
+        <h2 class="mb-3"><?= h($s['title']) ?></h2>
+        <?php if ($s['content']): ?>
+        <div class="content-card content-card-accent">
+          <?php if ($s['short_desc']): ?><p class="lead"><strong><?= h($s['short_desc']) ?></strong></p><?php endif; ?>
+          <?= $s['content'] ?>
+        </div>
+        <?php elseif ($s['short_desc']): ?>
+          <p class="lead"><?= h($s['short_desc']) ?></p>
+        <?php endif; ?>
       </div>
     </div>
-
-    <?php if ($s['content']): ?>
-    <div class="content-card">
-      <?= $s['content'] ?>
-    </div>
-    <?php endif; ?>
   </div>
 </section>
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -50,19 +50,25 @@ include __DIR__ . '/includes/header.php';
 
 <section class="section">
   <div class="container">
-    <?php if ($page['banner_image']): ?>
-      <img src="<?= base_url('uploads/pages/' . h($page['banner_image'])) ?>" class="w-100 mb-4" style="border:1px solid var(--line)" alt="">
-    <?php endif; ?>
-
-    <div class="content-card mb-4">
-      <?= $page['content'] ?>
-      <?php if (!empty($page['pdf_file'])): ?>
-        <div class="mt-3">
-          <a href="<?= base_url('download.php?type=pages&file=' . urlencode($page['pdf_file'])) ?>" class="btn btn-gold px-4">
-            <i class="fa-solid fa-file-arrow-down me-2"></i>Download PDF
-          </a>
-        </div>
+    <div class="row g-4 g-lg-5 align-items-start mb-4">
+      <?php if ($page['banner_image']): ?>
+      <div class="col-lg-4">
+        <img src="<?= base_url('uploads/pages/' . h($page['banner_image'])) ?>" class="w-100 people-photo" alt="<?= h($page['title']) ?>">
+      </div>
       <?php endif; ?>
+      <div class="<?= $page['banner_image'] ? 'col-lg-8' : 'col-12' ?>">
+        <h2 class="mb-3"><?= h($page['title']) ?></h2>
+        <div class="content-card content-card-accent">
+          <?= $page['content'] ?>
+          <?php if (!empty($page['pdf_file'])): ?>
+            <div class="mt-3">
+              <a href="<?= base_url('download.php?type=pages&file=' . urlencode($page['pdf_file'])) ?>" class="btn btn-gold px-4">
+                <i class="fa-solid fa-file-arrow-down me-2"></i>Download PDF
+              </a>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>
     </div>
 
     <?php if ($slug === 'admission'): ?>
