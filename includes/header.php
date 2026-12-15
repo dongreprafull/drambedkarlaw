@@ -3,6 +3,7 @@ require_once __DIR__ . '/functions.php';
 $settings = get_settings();
 $flash = get_flash();
 $current = basename($_SERVER['PHP_SELF']);
+$header_notices = $pdo->query("SELECT * FROM news WHERE type='notice' AND status=1 ORDER BY published_at DESC LIMIT 8")->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -82,10 +83,32 @@ $current = basename($_SERVER['PHP_SELF']);
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">NAAC</a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="<?= base_url('page.php?slug=dvv-clarifications') ?>">DVV Clarifications</a></li>
+            <li class="dropdown-submenu">
+              <a class="dropdown-item" href="<?= base_url('page.php?slug=documents-for-naac') ?>">SSR Documents</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=documents-for-naac') ?>">Documents For NAAC</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2016-17') ?>">AQAR 2016-17</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2017-18') ?>">AQAR 2017-18</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2018-19') ?>">AQAR 2018-19</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2019-20') ?>">AQAR 2019-20</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2020-21') ?>">AQAR 2020-21</a></li>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-2021-22') ?>">AQAR 2021-22</a></li>
+              </ul>
+            </li>
             <li><a class="dropdown-item" href="<?= base_url('page.php?slug=iqac') ?>">IQAC</a></li>
             <li><a class="dropdown-item" href="<?= base_url('page.php?slug=certificates') ?>">Certificates</a></li>
             <li><a class="dropdown-item" href="<?= base_url('page.php?slug=aqar-reports') ?>">AQAR Reports</a></li>
+            <li><a class="dropdown-item" href="<?= base_url('page.php?slug=dvv-clarifications') ?>">DVV Clarifications</a></li>
+            <li><a class="dropdown-item" href="<?= base_url('page.php?slug=college-profile') ?>">College Profile</a></li>
+            <li><a class="dropdown-item" href="<?= base_url('page.php?slug=extended-profile') ?>">Extended Profile</a></li>
+            <li class="dropdown-submenu">
+              <a class="dropdown-item" href="#">Criteria Wise Metrics</a>
+              <ul class="dropdown-menu">
+                <?php for ($i = 1; $i <= 7; $i++): ?>
+                <li><a class="dropdown-item" href="<?= base_url('page.php?slug=criteria-' . $i) ?>">Criteria <?= $i ?></a></li>
+                <?php endfor; ?>
+              </ul>
+            </li>
           </ul>
         </li>
 
@@ -122,6 +145,20 @@ $current = basename($_SERVER['PHP_SELF']);
     </div>
   </div>
 </nav>
+
+<!-- NOTICE TICKER (site-wide, right under the header) -->
+<div class="notice-strip">
+  <div class="tag"><i class="fa-solid fa-bullhorn me-1"></i> Notices</div>
+  <div class="notice-marquee">
+    <ul>
+      <?php if ($header_notices): foreach ($header_notices as $n): ?>
+        <li><a href="<?= base_url('news-detail.php?slug=' . urlencode($n['slug'])) ?>"><?= h($n['title']) ?></a></li>
+      <?php endforeach; else: ?>
+        <li><a href="<?= base_url('notices.php') ?>">Admissions open for BA LLB, LLB, LLM and Diploma programmes 2026-27</a></li>
+      <?php endif; ?>
+    </ul>
+  </div>
+</div>
 
 <?php if ($flash): ?>
 <div class="container mt-3">

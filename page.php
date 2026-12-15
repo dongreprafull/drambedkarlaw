@@ -56,6 +56,13 @@ include __DIR__ . '/includes/header.php';
 
     <div class="content-card mb-4">
       <?= $page['content'] ?>
+      <?php if (!empty($page['pdf_file'])): ?>
+        <div class="mt-3">
+          <a href="<?= base_url('download.php?type=pages&file=' . urlencode($page['pdf_file'])) ?>" class="btn btn-gold px-4">
+            <i class="fa-solid fa-file-arrow-down me-2"></i>Download PDF
+          </a>
+        </div>
+      <?php endif; ?>
     </div>
 
     <?php if ($slug === 'admission'): ?>
@@ -93,7 +100,7 @@ include __DIR__ . '/includes/header.php';
             <td><?= h($d['title']) ?></td>
             <td><?= h($d['category']) ?></td>
             <td><?= h(format_date($d['uploaded_at'])) ?></td>
-            <td><a href="<?= base_url('uploads/downloads/' . h($d['file'])) ?>" target="_blank" class="btn btn-sm btn-outline-navy">Download</a></td>
+            <td><a href="<?= base_url('download.php?type=downloads&file=' . urlencode($d['file'])) ?>" class="btn btn-sm btn-outline-navy">Download</a></td>
           </tr>
           <?php endforeach; ?>
         </table>

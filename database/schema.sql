@@ -56,6 +56,7 @@ CREATE TABLE `pages` (
   `slug` VARCHAR(200) NOT NULL UNIQUE,
   `menu_group` VARCHAR(100) DEFAULT NULL,   -- e.g. About, NAAC, Infrastructure, Student Corner
   `banner_image` VARCHAR(255) DEFAULT NULL,
+  `pdf_file` VARCHAR(255) DEFAULT NULL,     -- optional downloadable PDF/document attached to the page
   `content` LONGTEXT,
   `meta_title` VARCHAR(200) DEFAULT NULL,
   `meta_description` VARCHAR(300) DEFAULT NULL,
@@ -294,7 +295,23 @@ INSERT INTO `pages` (`title`,`slug`,`menu_group`,`content`) VALUES
 ('Student Achievement','student-achievement','Student Corner','<p>Achievements of our students.</p>'),
 ('Alumni','alumni','Student Corner','<p>Alumni network and association.</p>'),
 ('Student Feedback','student-feedback','Student Corner','<p>Student feedback form and analysis.</p>'),
-('Magazine','magazine','Student Corner','<p>College magazine archive.</p>');
+('Magazine','magazine','Student Corner','<p>College magazine archive.</p>'),
+('Documents For NAAC','documents-for-naac','NAAC','<p>SSR and supporting documents submitted for NAAC assessment.</p>'),
+('AQAR 2016-17','aqar-2016-17','NAAC','<p>Annual Quality Assurance Report for the year 2016-17.</p>'),
+('AQAR 2017-18','aqar-2017-18','NAAC','<p>Annual Quality Assurance Report for the year 2017-18.</p>'),
+('AQAR 2018-19','aqar-2018-19','NAAC','<p>Annual Quality Assurance Report for the year 2018-19.</p>'),
+('AQAR 2019-20','aqar-2019-20','NAAC','<p>Annual Quality Assurance Report for the year 2019-20.</p>'),
+('AQAR 2020-21','aqar-2020-21','NAAC','<p>Annual Quality Assurance Report for the year 2020-21.</p>'),
+('AQAR 2021-22','aqar-2021-22','NAAC','<p>Annual Quality Assurance Report for the year 2021-22.</p>'),
+('College Profile','college-profile','NAAC','<p>Institutional profile submitted for NAAC assessment.</p>'),
+('Extended Profile','extended-profile','NAAC','<p>Extended profile data submitted for NAAC assessment.</p>'),
+('Criteria 1','criteria-1','NAAC','<p>Criteria 1: Curricular Aspects.</p>'),
+('Criteria 2','criteria-2','NAAC','<p>Criteria 2: Teaching-Learning and Evaluation.</p>'),
+('Criteria 3','criteria-3','NAAC','<p>Criteria 3: Research, Innovations and Extension.</p>'),
+('Criteria 4','criteria-4','NAAC','<p>Criteria 4: Infrastructure and Learning Resources.</p>'),
+('Criteria 5','criteria-5','NAAC','<p>Criteria 5: Student Support and Progression.</p>'),
+('Criteria 6','criteria-6','NAAC','<p>Criteria 6: Governance, Leadership and Management.</p>'),
+('Criteria 7','criteria-7','NAAC','<p>Criteria 7: Institutional Values and Best Practices.</p>');
 
 -- Seed services
 INSERT INTO `services` (`title`,`slug`,`icon`,`short_desc`,`sort_order`) VALUES

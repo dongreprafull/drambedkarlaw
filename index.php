@@ -4,7 +4,6 @@ $page_title = 'Home';
 $settings = get_settings();
 
 $courses = $pdo->query("SELECT * FROM courses WHERE status=1 ORDER BY sort_order LIMIT 4")->fetchAll();
-$notices = $pdo->query("SELECT * FROM news WHERE type='notice' AND status=1 ORDER BY published_at DESC LIMIT 8")->fetchAll();
 $news    = $pdo->query("SELECT * FROM news WHERE type='news' AND status=1 ORDER BY published_at DESC LIMIT 3")->fetchAll();
 $events  = $pdo->query("SELECT * FROM events WHERE status=1 AND event_date >= CURDATE() ORDER BY event_date ASC LIMIT 3")->fetchAll();
 $faculty = $pdo->query("SELECT * FROM faculty WHERE status=1 ORDER BY sort_order LIMIT 8")->fetchAll();
@@ -44,20 +43,6 @@ include __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
-
-<!-- NOTICE TICKER -->
-<div class="notice-strip">
-  <div class="tag"><i class="fa-solid fa-bullhorn me-1"></i> Notices</div>
-  <div class="notice-marquee">
-    <ul>
-      <?php if ($notices): foreach ($notices as $n): ?>
-        <li><a href="<?= base_url('news-detail.php?slug=' . urlencode($n['slug'])) ?>"><?= h($n['title']) ?></a></li>
-      <?php endforeach; else: ?>
-        <li><a href="<?= base_url('notices.php') ?>">Admissions open for BA LLB, LLB, LLM and Diploma programmes 2026-27</a></li>
-      <?php endif; ?>
-    </ul>
-  </div>
-</div>
 
 <!-- PROGRAMMES -->
 <section class="section">

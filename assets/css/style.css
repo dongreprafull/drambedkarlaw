@@ -75,6 +75,38 @@ a:hover{color:var(--gold);}
   box-shadow:0 14px 28px rgba(18,42,77,.14);
 }
 .dropdown-item:active,.dropdown-item:focus{background:var(--panel);color:var(--navy);}
+
+/* ---------- Nested (multi-level) dropdown submenus ---------- */
+.dropdown-submenu{position:relative;}
+.dropdown-submenu>a.dropdown-item{display:flex;align-items:center;justify-content:space-between;}
+.dropdown-submenu>a.dropdown-item::after{
+  content:"\f105";
+  font-family:"Font Awesome 6 Free";
+  font-weight:900;
+  font-size:.7rem;
+  margin-left:10px;
+  color:var(--ink-soft);
+}
+.dropdown-submenu>.dropdown-menu{
+  top:-3px;
+  left:100%;
+  margin-left:1px;
+  display:none;
+}
+@media (min-width:992px){
+  .dropdown-submenu:hover>.dropdown-menu,
+  .dropdown-submenu>.dropdown-menu.show{display:block;}
+}
+@media (max-width:991.98px){
+  .dropdown-submenu>.dropdown-menu{
+    position:static;
+    box-shadow:none;
+    border-top:none;
+    border-left:2px solid var(--gold);
+    margin:0 0 0 .75rem;
+  }
+  .dropdown-submenu>.dropdown-menu.show{display:block;}
+}
 .btn-admission{
   background:var(--maroon);
   color:#fff;
